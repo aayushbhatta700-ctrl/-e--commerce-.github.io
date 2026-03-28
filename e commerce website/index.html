@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>GreenLeaf Emporium | Natural Living</title>
+    <!-- Google Fonts & Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* ========== GLOBAL RESET & VARIABLES ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-green: #2c5e2c;
+            --primary-dark: #1e3a1e;
+            --secondary-green: #4a7c4a;
+            --light-green: #e9f5e9;
+            --white: #ffffff;
+            --black: #1a1a1a;
+            --gray: #4a4a4a;
+            --light-gray: #f5f5f5;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.12);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--black);
+            line-height: 1.6;
+            background-color: var(--white);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ========== TYPOGRAPHY ========== */
+        h1, h2, h3, h4 {
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-green);
+        }
+
+        h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header p {
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+
+        /* ========== HEADER & NAVIGATION ========== */
+        header {
+            background: var(--white);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 24px;
+            flex-wrap: wrap;
+        }
+
+        .logo a {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-green);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo i {
+            font-size: 1.8rem;
+            color: var(--primary-green);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--black);
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover, 
+        .nav-links a.active {
+            color: var(--primary-green);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-green);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: var(--black);
+            transition: var(--transition);
+        }
+
+        .cart-icon:hover {
+            color: var(--primary-green);
+            transform: scale(1.1);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -10px;
+            right: -12px;
+            background: var(--primary-green);
+            color: white;
+            font-size: 0.7rem;
+            padding: 2px 6px;
+            border-radius: 50%;
+            font-weight: bold;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary-green);
+        }
+
+        /* ========== BUTTONS ========== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 28px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--primary-green);
+            color: var(--white);
+            box-shadow: 0 2px 8px rgba(44, 94, 44, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(44, 94, 44, 0.4);
+        }
+
+        .btn-add-cart {
+            width: 100%;
+            padding: 10px;
+            background: var(--light-green);
+            border: none;
+            border-radius: 8px;
+            color: var(--primary-green);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+
+        .btn-add-cart:hover {
+            background: var(--primary-green);
+            color: var(--white);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(44, 94, 44, 0.3);
+        }
+
+        .btn-submit {
+            background: var(--primary-green);
+            color: white;
+            padding: 12px 32px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-submit:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(44, 94, 44, 0.3);
+        }
+
+        /* ========== HERO SECTION ========== */
+        .hero {
+            background: linear-gradient(135deg, var(--light-green) 0%, var(--white) 100%);
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            color: var(--primary-green);
+            margin-bottom: 1.5rem;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--gray);
+            margin-bottom: 2rem;
+        }
+
+        /* ========== PRODUCT GRID (CSS GRID) ========== */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0 4rem;
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 320px;
+            overflow: hidden;
+            background: var(--light-green);
+        }
+
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .product-img img {
+            transform: scale(1.05);
+        }
+
+        .product-info {
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .product-info h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary-green);
+            margin: 0.5rem 0;
+        }
+
+        /* ========== ECO PROMISE (FLEXBOX) ========== */
+        .eco-promise {
+            background: var(--light-green);
+            padding: 4rem 0;
+            margin-top: 2rem;
+        }
+
+        .promise-grid {
+            display: flex;
+            justify-content: space-between;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .promise-item {
+            flex: 1;
+            text-align: center;
+            padding: 2rem;
+            background: var(--white);
+            border-radius: 16px;
+            transition: var(--transition);
+        }
+
+        .promise-item:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+
+        .promise-item i {
+            font-size: 2.5rem;
+            color: var(--primary-green);
+            margin-bottom: 1rem;
+        }
+
+        .promise-item h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        /* ========== PRODUCT DETAILS PAGE ========== */
+        .product-detail {
+            padding: 4rem 0;
+        }
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .detail-gallery {
+            background: var(--light-green);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .detail-gallery img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .detail-info h1 {
+            color: var(--primary-green);
+            margin-bottom: 1rem;
+        }
+
+        .detail-price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-green);
+            margin: 1rem 0;
+        }
+
+        .detail-description {
+            margin: 1.5rem 0;
+            color: var(--gray);
+        }
+
+        .product-meta {
+            margin: 2rem 0;
+            padding-top: 1rem;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .product-meta p {
+            margin: 0.5rem 0;
+        }
+
+        .product-meta i {
+            color: var(--primary-green);
+            margin-right: 8px;
+        }
+
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .quantity-selector label {
+            font-weight: 600;
+        }
+
+        .quantity-selector input {
+            width: 70px;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        /* ========== CONTACT PAGE (FORM + STORE INFO) ========== */
+        .contact-page {
+            padding: 4rem 0;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contact-form {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--primary-green);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-family: inherit;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-green);
+            box-shadow: 0 0 0 3px rgba(44, 94, 44, 0.1);
+        }
+
+        .store-info {
+            background: var(--light-green);
+            padding: 2rem;
+            border-radius: 20px;
+        }
+
+        .store-info h3 {
+            color: var(--primary-green);
+            margin-bottom: 1.5rem;
+        }
+
+        .store-info p {
+            margin: 1rem 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .store-info i {
+            width: 30px;
+            color: var(--primary-green);
+            font-size: 1.2rem;
+        }
+
+        .map-placeholder {
+            margin-top: 2rem;
+            background: #ddd;
+            height: 200px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray);
+        }
+
+        /* ========== FOOTER ========== */
+        footer {
+            background: var(--black);
+            color: #ccc;
+            padding: 3rem 0 1rem;
+            margin-top: 3rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-col h4 {
+            color: var(--white);
+            margin-bottom: 1rem;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-col a {
+            color: #ccc;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-col a:hover {
+            color: var(--primary-green);
+            padding-left: 5px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-icons a {
+            background: rgba(255,255,255,0.1);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .social-icons a:hover {
+            background: var(--primary-green);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.9rem;
+        }
+
+        /* ========== PAGE TRANSITIONS ========== */
+        .page {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .page.active-page {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ========== RESPONSIVE DESIGN (MEDIA QUERIES) ========== */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            h2 {
+                font-size: 2rem;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .nav-links {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem 0;
+                text-align: center;
+            }
+            
+            .nav-links.show {
+                display: flex;
+            }
+            
+            .promise-grid {
+                flex-direction: column;
+            }
+            
+            .detail-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                gap: 1.5rem;
+            }
+            
+            .container {
+                padding: 0 20px;
+            }
+            
+            .hero {
+                min-height: 60vh;
+                padding: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .btn {
+                padding: 10px 20px;
+            }
+            
+            .product-img {
+                height: 250px;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .social-icons {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER & NAVIGATION-->
+    <header>
+        <div class="container nav-container">
+            <div class="logo">
+                <a href="#" onclick="showPage('home'); return false;"><i class="fas fa-leaf"></i> GreenLeaf</a>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a onclick="showPage('home')" id="nav-home" class="active">Home</a></li>
+                    <li><a onclick="showPage('product-detail')" id="nav-shop">Shop</a></li>
+                    <li><a onclick="showPage('contact')" id="nav-contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="cart-icon">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count">2</span>
+            </div>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- HOME PAGE -->
+        <div id="home-page" class="page active-page">
+            <!-- Hero Banner -->
+            <section class="hero">
+                <div class="hero-content">
+                    <h1>Pure Nature, Pure Life</h1>
+                    <p>Discover organic essentials crafted for harmony & wellness</p>
+                    <a href="#" onclick="showPage('product-detail'); return false;" class="btn btn-primary">Explore Collection <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </section>
+
+            <!-- Featured Products Grid -->
+            <section class="featured-products">
+                <div class="container">
+                    <div class="section-header">
+                        <h2>Featured Essentials</h2>
+                        <p>Handpicked for your sustainable journey</p>
+                    </div>
+                    <div class="products-grid">
+                        <div class="product-card" onclick="showProductDetail('Green Moss Soap', '$12.90', 'Handcrafted organic soap with natural essential oils. Gentle on skin, rich in antioxidants, and completely biodegradable. Perfect for daily cleansing.')">
+                            <div class="product-img">
+                                <img src="/green shoap.jpg" alt="Organic Soap Bar">
+                            </div>
+                            <div class="product-info">
+                                <h3>Green Moss Soap</h3>
+                                <p class="price">$12.90</p>
+                                <button class="btn-add-cart"><i class="fas fa-shopping-bag"></i> Add to cart</button>
+                            </div>
+                        </div>
+                        <div class="product-card" onclick="showProductDetail('Eco Bamboo Mug', '$24.50', 'Sustainable bamboo fiber mug, BPA-free, perfect for hot or cold beverages. Eco-friendly, dishwasher safe top rack. Stylish natural look with leak-proof lid.')">
+                            <div class="product-img">
+                                <img src="/green bamboo mug.jpg" alt="Bamboo Cup">
+                            </div>
+                            <div class="product-info">
+                                <h3>Eco Bamboo Mug</h3>
+                                <p class="price">$24.50</p>
+                                <button class="btn-add-cart"><i class="fas fa-shopping-bag"></i> Add to cart</button>
+                            </div>
+                        </div>
+                        <div class="product-card" onclick="showProductDetail('Organic Linen Tote', '$18.75', 'Durable organic linen tote bag. Fair trade certified, spacious interior, perfect for grocery shopping or everyday carry. Machine washable.')">
+                            <div class="product-img">
+                                <img src="/linen tote.jpg" alt="Linen Tote">
+                            </div>
+                            <div class="product-info">
+                                <h3>Organic Linen Tote</h3>
+                                <p class="price">$18.75</p>
+                                <button class="btn-add-cart"><i class="fas fa-shopping-bag"></i> Add to cart</button>
+                            </div>
+                        </div>
+                        <div class="product-card" onclick="showProductDetail('Forest Herbal Tea', '$9.95', 'Organic forest herbal tea blend with chamomile, mint, and wild berries. Caffeine-free, soothing, and packed with antioxidants.')">
+                            <div class="product-img">
+                                <img src="/harbel tea.jpg" alt="Herbal Tea">
+                            </div>
+                            <div class="product-info">
+                                <h3>Forest Herbal Tea</h3>
+                                <p class="price">$9.95</p>
+                                <button class="btn-add-cart"><i class="fas fa-shopping-bag"></i> Add to cart</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Eco Promise Section -->
+            <section class="eco-promise">
+                <div class="container promise-grid">
+                    <div class="promise-item">
+                        <i class="fas fa-seedling"></i>
+                        <h3>100% Organic</h3>
+                        <p>Certified natural ingredients</p>
+                    </div>
+                    <div class="promise-item">
+                        <i class="fas fa-recycle"></i>
+                        <h3>Zero Waste</h3>
+                        <p>Eco-friendly packaging</p>
+                    </div>
+                    <div class="promise-item">
+                        <i class="fas fa-truck-fast"></i>
+                        <h3>Fast Shipping</h3>
+                        <p>Carbon-neutral delivery</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!--PRODUCT DETAILS PAGE -->
+        <div id="product-detail-page" class="page">
+            <section class="product-detail">
+                <div class="container detail-grid">
+                    <div class="detail-gallery">
+                        <img id="detail-img" src="/green bamboo mug.jpg" alt="Product">
+                    </div>
+                    <div class="detail-info">
+                        <h1 id="detail-title">Eco Bamboo Travel Mug</h1>
+                        <div class="detail-price" id="detail-price">$24.50</div>
+                        <p class="detail-description" id="detail-description">Sustainable bamboo fiber mug, BPA-free, perfect for hot or cold beverages. Eco-friendly, dishwasher safe top rack. Stylish natural look with leak-proof lid.</p>
+                        <div class="product-meta">
+                            <p><i class="fas fa-check-circle"></i> 100% compostable materials</p>
+                            <p><i class="fas fa-truck"></i> Free shipping on orders $50+</p>
+                            <p><i class="fas fa-leaf"></i> Carbon-neutral production</p>
+                        </div>
+                        <div class="quantity-selector">
+                            <label>Quantity:</label>
+                            <input type="number" value="1" min="1" id="product-quantity">
+                        </div>
+                        <button class="btn btn-primary" style="width: 100%;" onclick="addToCart()"><i class="fas fa-shopping-cart"></i> Add to Cart</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!--CONTACT PAGE-->
+        <div id="contact-page" class="page">
+            <section class="contact-page">
+                <div class="container">
+                    <div class="section-header">
+                        <h2>Get in Touch</h2>
+                        <p>We'd love to hear from you — sustainable support, always.</p>
+                    </div>
+                    <div class="contact-grid">
+                        <form class="contact-form" onsubmit="handleContactSubmit(event)">
+                            <div class="form-group">
+                                <label><i class="fas fa-user"></i> Full Name</label>
+                                <input type="text" placeholder="Emma Green" id="contact-name" required>
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fas fa-envelope"></i> Email Address</label>
+                                <input type="email" placeholder="aayushbhatta700@gmail.com" id="contact-email" required>
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fas fa-comment"></i> Message</label>
+                                <textarea rows="5" placeholder="Tell us about your sustainable journey..." id="contact-message"></textarea>
+                            </div>
+                            <button type="submit" class="btn-submit"><i class="fas fa-paper-plane"></i> Send Message</button>
+                        </form>
+                        <div class="store-info">
+                            <h3><i class="fas fa-store"></i> Our Store</h3>
+                            <p><i class="fas fa-map-marker-alt"></i>Basundhara Kathmandu,Nepal</p>
+                            <p><i class="fas fa-phone"></i>9767830414</p>
+                            <p><i class="fas fa-clock"></i> Mon-Fri: 9am–7pm | Sat: 10am–5pm</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <h4><i class="fas fa-leaf"></i> GreenLeaf</h4>
+                <p>Bringing sustainable luxury to your daily rituals.</p>
+                <div class="social-icons">
+                    <a href="https://www.instagram.com/"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.facebook.com/"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.whatsapp.com/"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Explore</h4>
+                <ul>
+                    <li><a href="#" onclick="showPage('home'); return false;">Home</a></li>
+                    <li><a href="#" onclick="showPage('product-detail'); return false;">Shop</a></li>
+                    <li><a href="#" onclick="showPage('contact'); return false;">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <p><i class="fas fa-envelope"></i>aayushbhatta700@gmail.com</p>
+                <p><i class="fas fa-phone-alt"></i>9767834014</p>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2025 GreenLeaf Emporium — rooted in nature</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileBtn = document.querySelector('.mobile-menu-btn');
+        const navLinks = document.querySelector('.nav-links');
+        if(mobileBtn) {
+            mobileBtn.addEventListener('click', () => {
+                navLinks.classList.toggle('show');
+            });
+        }
+
+        // Page navigation function
+        function showPage(pageName) {
+            // Hide all pages
+            document.getElementById('home-page').classList.remove('active-page');
+            document.getElementById('product-detail-page').classList.remove('active-page');
+            document.getElementById('contact-page').classList.remove('active-page');
+            
+            // Show selected page
+            document.getElementById(pageName + '-page').classList.add('active-page');
+            
+            // Update active nav link
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            if(pageName === 'home') {
+                document.getElementById('nav-home').classList.add('active');
+            } else if(pageName === 'product-detail') {
+                document.getElementById('nav-shop').classList.add('active');
+            } else if(pageName === 'contact') {
+                document.getElementById('nav-contact').classList.add('active');
+            }
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        // Show product detail with selected product data
+        function showProductDetail(title, price, description) {
+            document.getElementById('detail-title').textContent = title;
+            document.getElementById('detail-price').textContent = price;
+            document.getElementById('detail-description').textContent = description;
+            
+            // Update image based on product (simple mapping)
+            const imgElement = document.getElementById('detail-img');
+            if(title.includes('Soap')) {
+                imgElement.src = 'https://placehold.co/800x900/e9f5e9/2c5e2c?text=Organic+Soap';
+            } else if(title.includes('Mug')) {
+                imgElement.src = 'https://placehold.co/800x900/e9f5e9/2c5e2c?text=Bamboo+Mug';
+            } else if(title.includes('Tote')) {
+                imgElement.src = 'https://placehold.co/800x900/e9f5e9/2c5e2c?text=Linen+Tote';
+            } else if(title.includes('Tea')) {
+                imgElement.src = 'https://placehold.co/800x900/e9f5e9/2c5e2c?text=Herbal+Tea';
+            }
+            
+            showPage('product-detail');
+        }
+        
+        // Add to cart function with notification
+        function addToCart() {
+            const quantity = document.getElementById('product-quantity').value;
+            const productName = document.getElementById('detail-title').textContent;
+            alert(`✨ Added ${quantity} x ${productName} to your cart! ✨`);
+            
+            // Update cart count animation
+            const cartCount = document.querySelector('.cart-count');
+            let currentCount = parseInt(cartCount.textContent);
+            cartCount.textContent = currentCount + parseInt(quantity);
+            cartCount.style.transform = 'scale(1.2)';
+            setTimeout(() => {
+                cartCount.style.transform = 'scale(1)';
+            }, 300);
+        }
+        
+        // Handle contact form submission
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('contact-name').value;
+            alert(`💚 Thank you ${name}! Your message has been sent. We'll reply within 24 hours. 💚`);
+            document.getElementById('contact-name').value = '';
+            document.getElementById('contact-email').value = '';
+            document.getElementById('contact-message').value = '';
+        }
+        
+        // Add event listeners to all "Add to cart" buttons on home page
+        document.addEventListener('click', function(e) {
+            if(e.target.classList && e.target.classList.contains('btn-add-cart')) {
+                e.stopPropagation();
+                const productCard = e.target.closest('.product-card');
+                const productName = productCard.querySelector('h3').textContent;
+                const cartCount = document.querySelector('.cart-count');
+                let currentCount = parseInt(cartCount.textContent);
+                cartCount.textContent = currentCount + 1;
+                cartCount.style.transform = 'scale(1.2)';
+                setTimeout(() => {
+                    cartCount.style.transform = 'scale(1)';
+                }, 300);
+                alert(`🛍️ Added ${productName} to your cart!`);
+            }
+        });
+    </script>
+</body>
+</html>
